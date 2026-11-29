@@ -1,0 +1,75 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Base Class: Stores common details for all vehicles
+class Vehicle {
+protected:
+    string regNumber;
+    string brand;
+    string fuelType;
+
+public:
+    // Function to input common vehicle details
+    void setVehicleDetails(string reg, string b, string fuel) {
+        regNumber = reg;
+        brand = b;
+        fuelType = fuel;
+    }
+
+    // Function to display common vehicle details
+    void displayVehicleDetails() {
+        cout << "Registration No : " << regNumber << endl;
+        cout << "Brand           : " << brand << endl;
+        cout << "Fuel Type       : " << fuelType << endl;
+    }
+};
+
+// Derived Class: Inherits from Vehicle and adds Car-specific details
+class Car : public Vehicle {
+private:
+    string modelName;
+    int seatingCapacity;
+    string transmission;
+
+public:
+    // Function to input car-specific details
+    void setCarDetails(string model, int seats, string trans) {
+        modelName = model;
+        seatingCapacity = seats;
+        transmission = trans;
+    }
+
+    // Function to display all details (Base + Derived)
+    void displayCarRecord() {
+        cout << "========================================" << endl;
+        cout << "        VEHICLE RECORD: CAR             " << endl;
+        cout << "========================================" << endl;
+        
+        // Calling base class function
+        displayVehicleDetails(); 
+        
+        // Displaying derived class details
+        cout << "Model Name      : " << modelName << endl;
+        cout << "Seating Capacity: " << seatingCapacity << " Seater" << endl;
+        cout << "Transmission    : " << transmission << endl;
+        cout << "========================================" << endl;
+    }
+};
+
+int main() {
+    // Creating an object of the derived class 'Car'
+    Car myCar;
+
+    // Setting common details (Base class method)
+    myCar.setVehicleDetails("MH-12-AB-1234", "Tata Motors", "Petrol");
+
+    // Setting specific car details (Derived class method)
+    myCar.setCarDetails("Tata Nexon", 5, "Automatic");
+
+    // Displaying the complete record
+    myCar.displayCarRecord();
+
+    return 0;
+}
+o
