@@ -1,0 +1,85 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+// Level 1: Base Class
+class Person {
+protected:
+    string name;
+    int age;
+
+public:
+    void getPersonDetails() {
+        cout << "Enter Name: ";
+        getline(cin, name);
+        cout << "Enter Age: ";
+        cin >> age;
+    }
+
+    void displayPersonDetails() {
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+    }
+};
+
+// Level 2: Derived from Person
+class Employee : public Person {
+protected:
+    int empID;
+    double salary;
+
+public:
+    void getEmployeeDetails() {
+        // Reusing Person's input function
+        getPersonDetails(); 
+        cout << "Enter Employee ID: ";
+        cin >> empID;
+        cout << "Enter Salary: ";
+        cin >> salary;
+    }
+
+    void displayEmployeeDetails() {
+        // Reusing Person's display function
+        displayPersonDetails(); 
+        cout << "Employee ID: " << empID << endl;
+        cout << "Salary: $" << salary << endl;
+    }
+};
+
+// Level 3: Derived from Employee (and indirectly from Person)
+class Manager : public Employee {
+private:
+    string department;
+    int teamSize;
+
+public:
+    void getManagerDetails() {
+        // Reusing Employee's input function (which also calls Person's)
+        getEmployeeDetails(); 
+        cin.ignore(); // Clears the newline character from the input buffer
+        cout << "Enter Department: ";
+        getline(cin, department);
+        cout << "Enter Team Size: ";
+        cin >> teamSize;
+    }
+
+    void displayManagerDetails() {
+        cout << "\n--- Manager Record ---" << endl;
+        // Reusing Employee's display function (which also calls Person's)
+        displayEmployeeDetails(); 
+        cout << "Department: " << department << endl;
+        cout << "Team Size: " << teamSize << " members" << endl;
+    }
+};
+
+int main() {
+    // Creating an object of the lowest-level derived class
+    Manager mgr;
+
+    cout << "Enter Manager Details:\n";
+    mgr.getManagerDetails();
+    mgr.displayManagerDetails();
+
+    return 0;
+}
