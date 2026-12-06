@@ -1,0 +1,104 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <cstdio>      // for remove() and rename()
+using namespace std;
+
+// check whether a file already exists
+bool fileExists(string fname)
+{
+    ifstream fin(fname);
+    return fin.good();
+}
+
+// 1. CREATE a new document (ios::out)
+void createDocument()
+{
+    string fname, line;
+    cout << "Enter document name (example: notes.txt): ";
+    cin >> fname;
+
+    if (fileExists(fname))
+    {
+        char ch;
+        cout << "File already exists. Creating it again will erase old content." << endl;
+        cout << "Do you want to continue? (y/n): ";
+        cin >> ch;
+        if (ch != 'y' && ch != 'Y')
+        {
+            cout << "Create cancelled." << endl;
+            return;
+        }
+    }
+
+    ofstream fout(fname, ios::out);   // out = write, old content is erased
+    if (!fout)
+    {
+        cout << "Could not create the file." << endl;
+        return;
+    }
+
+    cin.ignore();
+    cout << "Type the text (write END on a new line to finish):" << endl;
+    while (true)
+    {
+        getline(cin, line);
+        if (line == "END")
+            break;
+        fout << line << endl;
+    }
+
+    fout.close();
+    cout << "Document created successfully." << endl;
+}
+
+// 2. UPDATE by adding new text at the end (ios::app)
+void appendDocument()
+{
+    string fname, line;
+    cout << "Enter document name: ";
+    cin >> fname;
+
+    if (!fileExists(fname))
+    {
+        cout << "Document not found. Create it first." << endl;
+        return;
+    }
+
+    ofstream fout(fname, ios::app);   // app = add at the end, old content is safe
+
+    cin.ignore();
+    cout << "Type the text to add (write END on a new line to finish):" << endl;
+    while (true)
+    {
+        getline(cin, line);
+        if (line == "END")
+            break;
+        fout << line << endl;
+    }
+
+    fout.close();
+    cout << "Document updated successfully." << endl;
+}
+
+// 3. UPDATE by replacing one particular line
+void replaceLine()
+{
+    string fname, line, newText;
+    int lineNo, count = 1;
+    bool changed = false;
+
+    cout << "Enter document name: ";
+    cin >> fname;
+
+    ifstream fin(fname, ios::in);     // in = read
+    if (!fin)
+    {
+        cout << "Document not found." << endl;
+        return;
+    }
+
+    cout << "Enter line number to replace: ";
+    cin >> lineNo;
+    cin.ignore();
+    cout
