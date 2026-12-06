@@ -1,0 +1,45 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// template function to swap two values of any type
+template <class T>
+void swapValues(T &a, T &b)
+{
+    T temp;
+    temp = a;
+    a = b;
+    b = temp;
+}
+
+int main()
+{
+    // 1. swapping employee IDs (int)
+    int emp1 = 101, emp2 = 205;
+    cout << "Before swap (Employee IDs): " << emp1 << " " << emp2 << endl;
+    swapValues(emp1, emp2);
+    cout << "After swap  (Employee IDs): " << emp1 << " " << emp2 << endl;
+    cout << endl;
+
+    // 2. swapping room numbers (string)
+    string room1 = "A-12", room2 = "B-07";
+    cout << "Before swap (Rooms): " << room1 << " " << room2 << endl;
+    swapValues(room1, room2);
+    cout << "After swap  (Rooms): " << room1 << " " << room2 << endl;
+    cout << endl;
+
+    // 3. swapping task priorities (char)
+    char p1 = 'H', p2 = 'L';
+    cout << "Before swap (Priority): " << p1 << " " << p2 << endl;
+    swapValues(p1, p2);
+    cout << "After swap  (Priority): " << p1 << " " << p2 << endl;
+    cout << endl;
+
+    // 4. swapping working hours (float)
+    float h1 = 6.5, h2 = 8.0;
+    cout << "Before swap (Hours): " << h1 << " " << h2 << endl;
+    swapValues(h1, h2);
+    cout << "After swap  (Hours): " << h1 << " " << h2 << endl;
+
+    return 0;
+}
