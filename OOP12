@@ -1,0 +1,63 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// generic class to store any type of data
+template <class T>
+class Data
+{
+    T value;
+
+public:
+    // constructor
+    Data(T v)
+    {
+        value = v;
+    }
+
+    // function to set a new value
+    void setValue(T v)
+    {
+        value = v;
+    }
+
+    // function to get the value
+    T getValue()
+    {
+        return value;
+    }
+
+    // function to display the value
+    void display()
+    {
+        cout << "Value stored: " << value << endl;
+    }
+};
+
+int main()
+{
+    // storing integer (student marks)
+    Data<int> marks(85);
+    cout << "Integer data" << endl;
+    marks.display();
+    cout << endl;
+
+    // storing decimal value (CGPA)
+    Data<float> cgpa(8.75);
+    cout << "Decimal data" << endl;
+    cgpa.display();
+    cout << endl;
+
+    // storing text (student name)
+    Data<string> name("Rahul");
+    cout << "Text data" << endl;
+    name.display();
+    cout << endl;
+
+    // changing a stored value
+    marks.setValue(92);
+    cout << "Marks after update" << endl;
+    marks.display();
+
+    return 0;
+}
