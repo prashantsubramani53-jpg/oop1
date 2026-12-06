@@ -1,0 +1,128 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+class Student
+{
+    int rollNo;
+    string name;
+    float cgpa;
+
+public:
+    // take student details from the user
+    void getData()
+    {
+        cout << "Enter roll number: ";
+        cin >> rollNo;
+        cout << "Enter name: ";
+        cin.ignore();
+        getline(cin, name);
+        cout << "Enter CGPA: ";
+        cin >> cgpa;
+    }
+
+    // show student details on screen
+    void showData()
+    {
+        cout << "Roll No: " << rollNo << endl;
+        cout << "Name   : " << name << endl;
+        cout << "CGPA   : " << cgpa << endl;
+        cout << "-------------------" << endl;
+    }
+
+    // write one record into the file
+    void saveToFile(ofstream &fout)
+    {
+        fout << rollNo << endl;
+        fout << name << endl;
+        fout << cgpa << endl;
+    }
+
+    // read one record from the file
+    bool readFromFile(ifstream &fin)
+    {
+        if (fin >> rollNo)
+        {
+            fin.ignore();
+            getline(fin, name);
+            fin >> cgpa;
+            return true;
+        }
+        return false;
+    }
+};
+
+// add new student records to the file
+void addRecords()
+{
+    int n;
+    cout << "How many students do you want to add? ";
+    cin >> n;
+
+    ofstream fout("students.txt", ios::app);   // app = add at the end
+
+    for (int i = 0; i < n; i++)
+    {
+        Student s;
+        cout << "\nStudent " << i + 1 << endl;
+        s.getData();
+        s.saveToFile(fout);
+    }
+
+    fout.close();
+    cout << "\nRecords saved successfully." << endl;
+}
+
+// read all records from the file and display them
+void displayRecords()
+{
+    ifstream fin("students.txt");
+
+    if (!fin)
+    {
+        cout << "No records found. File does not exist yet." << endl;
+        return;
+    }
+
+    Student s;
+    cout << "\n----- Student Records -----" << endl;
+    while (s.readFromFile(fin))
+    {
+        s.showData();
+    }
+
+    fin.close();
+}
+
+int main()
+{
+    int choice;
+
+    do
+    {
+        cout << "\n===== Student Record System =====" << endl;
+        cout << "1. Add student records" << endl;
+        cout << "2. Display all records" << endl;
+        cout << "3. Exit" << endl;
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            addRecords();
+            break;
+        case 2:
+            displayRecords();
+            break;
+        case 3:
+            cout << "Program closed." << endl;
+            break;
+        default:
+            cout << "Invalid choice, try again." << endl;
+        }
+    } while (choice != 3);
+
+    return 0;
+}
