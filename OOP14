@@ -1,0 +1,109 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+class Employee
+{
+    int empId;
+    string name;
+    string department;
+    float salary;
+
+public:
+    // take employee details from the user
+    void getData()
+    {
+        cout << "Enter employee ID: ";
+        cin >> empId;
+        cout << "Enter name: ";
+        cin.ignore();
+        getline(cin, name);
+        cout << "Enter department: ";
+        getline(cin, department);
+        cout << "Enter salary: ";
+        cin >> salary;
+    }
+
+    // show employee details on screen
+    void showData()
+    {
+        cout << "Employee ID : " << empId << endl;
+        cout << "Name        : " << name << endl;
+        cout << "Department  : " << department << endl;
+        cout << "Salary      : " << salary << endl;
+        cout << "---------------------------" << endl;
+    }
+
+    // write one record into the file
+    void saveToFile(ofstream &fout)
+    {
+        fout << empId << endl;
+        fout << name << endl;
+        fout << department << endl;
+        fout << salary << endl;
+    }
+
+    // read one record from the file
+    bool readFromFile(ifstream &fin)
+    {
+        if (fin >> empId)
+        {
+            fin.ignore();
+            getline(fin, name);
+            getline(fin, department);
+            fin >> salary;
+            return true;
+        }
+        return false;
+    }
+
+    int getId()
+    {
+        return empId;
+    }
+};
+
+// add new employee records to the file
+void addEmployees()
+{
+    int n;
+    cout << "How many employees do you want to add? ";
+    cin >> n;
+
+    ofstream fout("employees.txt", ios::app);   // app = add at the end
+
+    for (int i = 0; i < n; i++)
+    {
+        Employee e;
+        cout << "\nEmployee " << i + 1 << endl;
+        e.getData();
+        e.saveToFile(fout);
+    }
+
+    fout.close();
+    cout << "\nEmployee details saved successfully." << endl;
+}
+
+// display all employees stored in the file
+void displayEmployees()
+{
+    ifstream fin("employees.txt");
+
+    if (!fin)
+    {
+        cout << "No records found. File does not exist yet." << endl;
+        return;
+    }
+
+    Employee e;
+    int count = 0;
+    cout << "\n----- Employee Records -----" << endl;
+    while (e.readFromFile(fin))
+    {
+        e.showData();
+        count++;
+    }
+
+    if (count == 0)
+        cout << "File is empty."
